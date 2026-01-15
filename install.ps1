@@ -36,7 +36,7 @@ if (-not (Test-Path $dockerDir)) {
 
 # Download Dockerfile
 try {
-    Invoke-WebRequest -Uri "$ReleaseUrl/docker/Dockerfile" -OutFile "$dockerDir\Dockerfile" -UseBasicParsing
+    Invoke-WebRequest -Uri "$ReleaseUrl/Dockerfile" -OutFile "$dockerDir\Dockerfile" -UseBasicParsing
     Write-Host "[OK] Downloaded Dockerfile" -ForegroundColor Green
 } catch {
     Write-Host "[WARNING] Could not download Dockerfile - you may need to build manually" -ForegroundColor Yellow

@@ -30,7 +30,7 @@ DOCKER_DIR="$HOME/.claude_here/docker"
 mkdir -p "$DOCKER_DIR"
 
 # Download Dockerfile
-if curl -fsSL "${RELEASE_URL}/docker/Dockerfile" -o "$DOCKER_DIR/Dockerfile" 2>/dev/null; then
+if curl -fsSL "${RELEASE_URL}/Dockerfile" -o "$DOCKER_DIR/Dockerfile" 2>/dev/null; then
   echo "[OK] Downloaded Dockerfile"
 else
   echo "[WARNING] Could not download Dockerfile - you may need to build manually"
