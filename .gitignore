@@ -1,0 +1,33 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+
+# Build artifacts
+dist/
+build/
+
+# Local configuration
+.env
+.env.local
+*.local
+.claude/
+
+# Test coverage
+coverage/
+
+.env
