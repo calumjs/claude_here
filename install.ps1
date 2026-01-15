@@ -83,18 +83,48 @@ function Update-ProfileWithMarkers {
     Write-Host "   [OK] $(Split-Path $ProfilePath -Leaf)" -ForegroundColor Gray
 }
 
+# Update the actual $PROFILE (may be in OneDrive or other location)
+Update-ProfileWithMarkers -ProfilePath $PROFILE
+
+# Also update standard locations as fallback
 $pwshProfile = "$env:USERPROFILE\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
-Update-ProfileWithMarkers -ProfilePath $pwshProfile
+if ($pwshProfile -ne $PROFILE) {
+    Update-ProfileWithMarkers -ProfilePath $pwshProfile
+}
 
 $winPsProfile = "$env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1"
-Update-ProfileWithMarkers -ProfilePath $winPsProfile
+if ($winPsProfile -ne $PROFILE) {
+    Update-ProfileWithMarkers -ProfilePath $winPsProfile
+}
+
+# Create global command wrappers for cmd.exe and other shells
+Write-Host ""
+Write-Host "[SETUP] Creating global commands..." -ForegroundColor Cyan
+$windowsAppsDir = "$env:LOCALAPPDATA\Microsoft\WindowsApps"
+
+$claudeHereCmd = @"
+@echo off
+powershell -NoLogo -ExecutionPolicy Bypass -Command ". '%USERPROFILE%\.claude_here.ps1'; claude_here %*"
+"@
+
+$claudeYoloCmd = @"
+@echo off
+powershell -NoLogo -ExecutionPolicy Bypass -Command ". '%USERPROFILE%\.claude_here.ps1'; claude_yolo %*"
+"@
+
+try {
+    Set-Content -Path "$windowsAppsDir\claude_here.cmd" -Value $claudeHereCmd -Force
+    Set-Content -Path "$windowsAppsDir\claude_yolo.cmd" -Value $claudeYoloCmd -Force
+    Write-Host "[OK] Created claude_here.cmd and claude_yolo.cmd" -ForegroundColor Green
+} catch {
+    Write-Host "[WARNING] Could not create global commands: $_" -ForegroundColor Yellow
+}
 
 Write-Host ""
 Write-Host "[OK] Installation complete!" -ForegroundColor Green
 Write-Host ""
-Write-Host "[WARNING] Please restart your PowerShell session or run:" -ForegroundColor Yellow
-Write-Host '   . $PROFILE' -ForegroundColor Cyan
+Write-Host "You can now use 'claude_here' from any terminal (PowerShell or CMD)." -ForegroundColor Cyan
 Write-Host ""
-Write-Host "Then try: claude_here --help" -ForegroundColor Yellow
+Write-Host "Try: claude_here --help" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "[INFO] On first run, a browser will open to authenticate with your Claude Max subscription." -ForegroundColor Cyan
